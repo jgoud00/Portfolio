@@ -1,14 +1,12 @@
-import React, { useState, useContext } from 'react';
+import { useContext } from 'react';
 import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import { ThemeProvider, ThemeContext } from './context/ThemeContext';
 import ErrorBoundary from './components/ErrorBoundary';
 import Home from './components/Home';
 import ProjectDetails from './components/ProjectDetails';
-import AdminPanel from './components/AdminPanel';
-import ProtectedRoute from './components/ProtectedRoute';
 
 // Navbar component that consumes ThemeContext
-const Navbar = ({ isAuthenticated, setIsAuthenticated }) => {
+const Navbar = () => {
   const { theme, toggleTheme } = useContext(ThemeContext);
 
   return (
@@ -19,11 +17,6 @@ const Navbar = ({ isAuthenticated, setIsAuthenticated }) => {
         </Link>
         <div className="flex gap-6 items-center">
           <Link to="/" className="text-secondary hover-text" style={{ textDecoration: 'none' }}>Home</Link>
-          {isAuthenticated ? (
-             <Link to="/admin" className="text-secondary hover-text" style={{ textDecoration: 'none' }}>Admin</Link>
-          ) : (
-             <button onClick={() => setIsAuthenticated(true)} className="text-secondary hover-text" style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}>Login</button>
-          )}
           <button onClick={toggleTheme} className="glass-btn" style={{ padding: '0.5rem 1rem' }}>
             {theme === 'dark' ? '☀️ Light' : '🌙 Dark'}
           </button>
@@ -34,8 +27,6 @@ const Navbar = ({ isAuthenticated, setIsAuthenticated }) => {
 };
 
 function App() {
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
-
   return (
     <ErrorBoundary>
       <ThemeProvider>
@@ -44,19 +35,11 @@ function App() {
           <div className="blob blob-1"></div>
           <div className="blob blob-2"></div>
 
-          <Navbar isAuthenticated={isAuthenticated} setIsAuthenticated={setIsAuthenticated} />
+          <Navbar />
 
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/project/:id" element={<ProjectDetails />} />
-            <Route 
-              path="/admin" 
-              element={
-                <ProtectedRoute isAuthenticated={isAuthenticated}>
-                  <AdminPanel logout={() => setIsAuthenticated(false)} />
-                </ProtectedRoute>
-              } 
-            />
           </Routes>
 
           {/* Footer */}

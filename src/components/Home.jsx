@@ -1,4 +1,3 @@
-import React from 'react';
 import { ChevronRight, Globe, Briefcase, Layout, Palette, Code2 } from 'lucide-react';
 import ProjectListContainer from './ProjectListContainer';
 import ContactForm from './ContactForm';
